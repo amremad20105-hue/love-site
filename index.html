@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(to bottom, #ffc0cb, #ff99cc);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  font-family:cursive;
+  text-align:center;
+}
+
+img {
+  width:300px;
+}
+
+button {
+  font-size:30px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+.heart {
+  position:absolute;
+  font-size:30px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {transform:translateY(0);}
+  50% {transform:translateY(-30px);}
+  100% {transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1 id="title">To أمي حبيبتي  ❤️</h1>
+
+<p id="text"></p>
+
+<img id="image" src="" style="display:none;">
+
+<button onclick="next()">❤️</button>
+<audio id="music" loop>
+  <source src="song.mp3">
+</audio>
+
+<script>
+window.onload = function() {
+  let music = document.getElementById("music");
+  
+  music.currentTime = 31; // 
+
+  music.play();
+}
+</script>
+<button onclick="playMusic()">🎶 شغل الأغنية</button>
+  <source src="song.mp3">
+</audio>
+
+<div class="heart" style="left:20%; top:40%;">💗</div>
+<div class="heart" style="left:70%; top:60%;">💖</div>
+
+<script>
+let step = 0;
+
+function next(){
+  step++;
+
+  // 💌 رسالة الاعتذار
+  if(step === 1){
+    document.getElementById("title").innerHTML = "💌 رسالة ليكي";
+    typeText("ماما، يمكن الفترة اللي فاتت كانت فيها زعل، بس الحقيقة إن مفيش حاجة في الدنيا تقدر تبعدني عنك. أنا عارف إني ممكن أكون غلطت، بس عمري ما قصدت أزعلك. انتي أهم حد في حياتي، وكل حاجة حلوة فيا بسببك. أنا بحبك جدًا، ونفسي نرجع زي الأول وأحسن كمان ❤️");
+  }
+
+  // 📸 الصور
+  else if(step === 2){
+    clearText();
+    document.getElementById("title").innerHTML = "ذكرياتنا الجميلة 📸";
+    document.getElementById("image").style.display = "block";
+    document.getElementById("image").src = "1.jpg";
+  }
+
+  else if(step === 3){
+    document.getElementById("image").src = "2.jpg";
+  }
+
+  else if(step === 4){
+    document.getElementById("image").src = "3.jpg";
+  }
+
+  // 🎁 رسالة الهدية
+  else if(step === 5){
+    document.getElementById("image").style.display = "none";
+    document.getElementById("title").innerHTML = "اعرفي مكان الهدية 🎁";
+  }
+
+  else if(step === 6){
+    typeText("بصي في الدرج الي جنبك ❤️");
+  }
+}
+
+function typeText(text){
+  let i = 0;
+  document.getElementById("text").innerHTML = "";
+  let speed = 40;
+
+  let interval = setInterval(function(){
+    if(i < text.length){
+      document.getElementById("text").innerHTML += text.charAt(i);
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, speed);
+}
+
+function clearText(){
+  document.getElementById("text").innerHTML = "";
+}
+</script>
+<script>
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+</body>
+</html>
